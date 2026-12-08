@@ -6,9 +6,10 @@ In this class we use Python, pandas and Colab to clean, analyze and visualize re
 
 ## Projects
 
+- **[Final Project: Sleep, Exercise, Weight and Blood Sugar](final-project/)**: I used a CDC health survey of 4,797 U.S. adults to see how sleep, physical activity, BMI and blood sugar are connected. Exercise held up, sleep mostly didn't, and age mattered most for blood sugar. ([notebook and data](https://github.com/BurhanZafar1/cs215/tree/main/final-project))
 - **[Seattle Flight Delays (2025)](flight-delays/)**: Interactive Plotly maps and charts of where flights from SEA go and how late they leave, by destination, state, region, month and airline.
 
-## Final Project Ideas
+## Final Project Ideas (my original proposal)
 
 **Topic:** Sleep, exercise, weight and blood sugar in US adults.
 
