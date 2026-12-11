@@ -18,7 +18,7 @@ The short answer, for U.S. adults in 2017–2018:
 
 - **Exercise:** very active adults had **23% lower odds of obesity** than inactive adults of the same age group and sex.
 - **Sleep:** people who sleep more had a slightly lower average weight for their height, about 0.3 BMI points per extra hour. But the share with obesity wasn't clearly different between people who sleep a little and a lot.
-- **Blood sugar:** a high blood sugar test was more common in older adults and in adults with a higher BMI, and each one showed up even when the other was held the same.
+- **Blood sugar:** diabetes-range HbA1c (a high result on a blood sugar test) was more common in older adults and in adults with a higher BMI, and each one showed up even when the other was held the same.
 
 One warning before the details. This survey measured each person once. So everything here is about what *goes together*, not what *causes* what.
 
@@ -71,7 +71,7 @@ Notice how much the shapes on the left overlap, though. There are very active pe
 
 Also, about **1 in 5 U.S. adults report no activity at all** in a typical week, counting work, walking and exercise together.
 
-## Finding 3: Diabetes-range blood sugar is more common with age and with weight
+## Finding 3: Diabetes-range HbA1c is more common with age and with weight
 
 ![Heatmaps of average HbA1c and percent with diabetes-range HbA1c by BMI group and age group](figures/q3_hba1c_heatmap.png)
 
