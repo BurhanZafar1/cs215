@@ -89,4 +89,4 @@ CDC National Center for Health Statistics, [National Health and Nutrition Examin
 
 ## Credits
 
-I chose the topic, data and questions. Claude (AI) wrote most of the code, ran the analysis, audited it against the raw files, and drafted the text. The full resource list and AI-use statement are in the last section of the notebook.
+The full resource list and credits are in the last section of the notebook.
