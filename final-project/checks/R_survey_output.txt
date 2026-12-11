@@ -1,0 +1,92 @@
+Design degrees of freedom (PSUs - strata): 15 
+People in the analysis: 4797 
+
+[1] Mean BMI by sleep group, 95% CI with df = 15
+          sleep_group      bmi        se    2.5 %   97.5 %
+7 to 8         7 to 8 29.92157 0.2716830 29.34249 30.50065
+6 to 7         6 to 7 30.37264 0.3633940 29.59809 31.14720
+8 to 9         8 to 9 29.45475 0.5230191 28.33996 30.56954
+9 or more   9 or more 29.17018 0.3950735 28.32810 30.01226
+Under 6       Under 6 30.94196 0.6425741 29.57235 32.31157
+
+[2] Percent with obesity by activity group, 95% CI with df = 15
+                           mean   se 2.5 % 97.5 %
+Inactive (0 min)          46.57 1.87 42.58  50.55
+Meets guideline (150-299) 41.51 4.38 32.17  50.86
+Some (1-149)              48.30 3.59 40.66  55.95
+Very active (300+)        40.29 2.23 35.54  45.03
+
+[3] Model A: obesity ~ sleep + activity + age + sex
+                                           coef     se     OR low_df15
+(Intercept)                             -0.1761 0.1155 0.8386   0.6556
+sleep_group6 to 7                        0.1058 0.1472 1.1116   0.8123
+sleep_group8 to 9                       -0.0657 0.1682 0.9364   0.6543
+sleep_group9 or more                    -0.0679 0.1498 0.9343   0.6790
+sleep_groupUnder 6                       0.1226 0.1978 1.1304   0.7416
+activity_groupMeets guideline (150-299) -0.2114 0.1688 0.8094   0.5648
+activity_groupSome (1-149)               0.0628 0.1421 1.0648   0.7865
+activity_groupVery active (300+)        -0.2632 0.0777 0.7686   0.6513
+age_group40-59                           0.1608 0.1092 1.1744   0.9305
+age_group60+                             0.0650 0.1015 1.0671   0.8595
+sexFemale                               -0.0554 0.1217 0.9461   0.7299
+                                        high_df15 low_Rdefault high_Rdefault
+(Intercept)                                1.0726       0.6232        1.1284
+sleep_group6 to 7                          1.5212       0.7615        1.6227
+sleep_group8 to 9                          1.3401       0.6077        1.4428
+sleep_group9 or more                       1.2858       0.6357        1.3732
+sleep_groupUnder 6                         1.7232       0.6799        1.8796
+activity_groupMeets guideline (150-299)    1.1599       0.5245        1.2492
+activity_groupSome (1-149)                 1.4417       0.7389        1.5345
+activity_groupVery active (300+)           0.9071       0.6294        0.9386
+age_group40-59                             1.4822       0.8869        1.5550
+age_group60+                               1.3250       0.8220        1.3854
+sexFemale                                  1.2264       0.6919        1.2937
+R's default residual df for this model: 5 
+Wald test for sleep_group
+ in svyglm(formula = obese ~ sleep_group + activity_group + age_group + 
+    sex, design = cc, family = quasibinomial())
+F =  0.4374001  on  4  and  15  df: p= 0.77966 
+Wald test for activity_group
+ in svyglm(formula = obese ~ sleep_group + activity_group + age_group + 
+    sex, design = cc, family = quasibinomial())
+F =  5.214476  on  3  and  15  df: p= 0.011501 
+
+[4] Model B: diabetes-range HbA1c ~ BMI group + sleep + activity + age + sex (underweight left out)
+                                           coef     se      OR low_df15
+(Intercept)                             -4.2452 0.2249  0.0143   0.0089
+bmi3Obese                                1.3056 0.1785  3.6901   2.5223
+bmi3Overweight                           0.6005 0.2186  1.8230   1.1441
+sleep_group6 to 7                       -0.1462 0.2532  0.8640   0.5037
+sleep_group8 to 9                        0.0736 0.2005  1.0763   0.7020
+sleep_group9 or more                     0.1185 0.2724  1.1258   0.6300
+sleep_groupUnder 6                       0.1192 0.2397  1.1266   0.6759
+activity_groupMeets guideline (150-299) -0.1713 0.2366  0.8425   0.5089
+activity_groupSome (1-149)              -0.3633 0.2004  0.6954   0.4536
+activity_groupVery active (300+)        -0.4835 0.1620  0.6166   0.4365
+age_group40-59                           1.7686 0.2249  5.8627   3.6303
+age_group60+                             2.3419 0.2801 10.4009   5.7247
+sexFemale                               -0.3449 0.1275  0.7083   0.5398
+                                        high_df15 low_Rdefault high_Rdefault
+(Intercept)                                0.0231       0.0070        0.0293
+bmi3Obese                                  5.3985       2.0908        6.5125
+bmi3Overweight                             2.9047       0.9093        3.6548
+sleep_group6 to 7                          1.4821       0.3860        1.9340
+sleep_group8 to 9                          1.6502       0.5686        2.0373
+sleep_group9 or more                       2.0119       0.4731        2.6788
+sleep_groupUnder 6                         1.8780       0.5253        2.4161
+activity_groupMeets guideline (150-299)    1.3950       0.3969        1.7887
+activity_groupSome (1-149)                 1.0660       0.3675        1.3159
+activity_groupVery active (300+)           0.8710       0.3682        1.0327
+age_group40-59                             9.4679       2.8662       11.9920
+age_group60+                              18.8970       4.2646       25.3665
+sexFemale                                  0.9294       0.4721        1.0626
+R's default residual df for this model: 3 
+
+[5] BMI per extra hour of sleep (linear), 95% CI with df = 15
+           sleep_hours se.sleep_hours   2.5 %  97.5 %
+unadjusted     -0.2910         0.0885 -0.4797 -0.1023
+adjusted       -0.2815         0.0984 -0.4914 -0.0717
+
+[6] Healthy weight, age 20-39: share with diabetes-range HbA1c (only 3 cases), Korn-Graubard interval
+                                    2.5% 97.5%
+I(diabetes_range == 1) 0.003708 0.000584  0.01
