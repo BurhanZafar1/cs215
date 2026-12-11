@@ -142,4 +142,4 @@ Everything was done in Python with pandas, seaborn and statsmodels. Two techniqu
 ---
 
 **Data:** CDC National Center for Health Statistics, [NHANES 2017–2018](https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017).
-**Tools and credits:** Python (pandas, seaborn, statsmodels), with R's `survey` package used as a check. I chose the topic, data and questions. Claude (AI) wrote most of the code, ran the analysis, audited it, and wrote the first draft of this page. The full list of resources and a detailed AI-use statement are at the end of the notebook.
+**Tools and credits:** Python (pandas, seaborn, statsmodels), with R's `survey` package used as a check. The full list of resources and the AI-use statement are at the end of the notebook.
