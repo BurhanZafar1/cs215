@@ -18,14 +18,17 @@ How are sleep, physical activity, body weight and blood sugar connected in U.S. 
 ## Main findings
 
 - Shorter sleepers have a slightly higher BMI (30.9 for under 6 hours vs. 29.2 for 9+), but the link is weak and disappears after accounting for age, sex and activity.
-- Very active adults are less likely to have obesity (40% vs. 47% of inactive adults), and this holds up in the model (23% lower odds).
+- Very active adults (300+ active minutes a week) are less likely to have obesity than inactive adults (40% vs. 47%), and this holds up in the model (23% lower odds at the same age, sex and sleep).
 - Blood sugar rises with both BMI and age, and age is the stronger one. 24.8% of adults 60+ with obesity have an HbA1c in the diabetes range, compared to 0.4% of healthy-weight adults under 40.
 - These are associations from one point in time, not proof of cause and effect.
 
 ## New techniques for this project
 
-- **Survey weights:** weighted means and percentages (so results represent U.S. adults) with cluster-robust confidence intervals.
-- **Logistic regression** (statsmodels): odds ratios for obesity and for diabetes-range HbA1c, shown as a forest plot.
+| | Survey weights | Logistic regression |
+|---|---|---|
+| Where it is in the notebook | Section 3: `weighted_mean()` and `weighted_summary()`, used in Questions 1–3 | Section 7: `odds_ratios()` and the forest plot |
+| Resource | [CDC NHANES weighting tutorial](https://wwwn.cdc.gov/nchs/nhanes/tutorials/weighting.aspx) | [statsmodels GLM docs](https://www.statsmodels.org/stable/glm.html) |
+| What it added | Diabetes-range blood sugar is 14.8% in the raw sample but 10.2% weighted; weighted obesity (42.6%) matches the CDC's 42.4% | Showed the sleep pattern does not hold up after adjusting, while being very active does (23% lower odds of obesity than inactive adults) |
 
 ## What's in this folder
 
@@ -72,4 +75,4 @@ CDC National Center for Health Statistics, [National Health and Nutrition Examin
 
 ## Credits
 
-Full list of resources, including how I used AI (Claude), is in the last section of the notebook.
+I chose the topic, data and questions. Claude (AI) wrote most of the code, ran the analysis and drafted the text. The full resource list and AI-use statement are in the last section of the notebook.

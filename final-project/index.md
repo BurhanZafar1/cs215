@@ -16,7 +16,7 @@ I wanted to see what it looks like in real data. So I took a national health sur
 
 The short answer:
 
-- **Exercise held up.** Very active adults were clearly less likely to have obesity and less likely to have high blood sugar.
+- **Exercise held up.** Very active adults had clearly lower odds of obesity and of high blood sugar than inactive adults.
 - **Sleep mostly didn't.** People who sleep less do weigh a little more, but the difference is small, and it faded once I compared people of the same age, sex and activity level.
 - **Age turned out to be the biggest factor for blood sugar**, bigger than weight.
 
@@ -26,7 +26,7 @@ Here's how I got there.
 
 Most health surveys just ask people questions, and people are not great at reporting their own weight. The CDC's [National Health and Nutrition Examination Survey (NHANES)](https://www.cdc.gov/nchs/nhanes/) is different. About 9,000 people every two years are interviewed at home and then examined in a mobile clinic, where staff measure their height and weight and take blood.
 
-I used the 2017–2018 survey and focused on four things for each adult:
+I used the 2017–2018 survey, so everything here describes U.S. adults (age 20 and older) in 2017 and 2018. I focused on four things for each person:
 
 - **Sleep:** average hours per night (self-reported)
 - **Activity:** minutes per week of moderate or hard physical activity, from work, getting around and exercise (self-reported)
@@ -43,7 +43,7 @@ NHANES deliberately includes extra people from some groups so that there are eno
 
 White adults are 35% of the people in my data but 63% of U.S. adults. To fix this, every person in the survey comes with a **weight**: the number of Americans they stand for (anywhere from about 4,600 to 420,000). All the numbers on this page use those weights, so they describe U.S. adults and not just the people who happened to be surveyed.
 
-A quick check that this worked: my weighted obesity rate came out to **42.6%**. The CDC's own published figure for the same years is [42.4%](https://www.cdc.gov/nchs/products/databriefs/db360.htm).
+A quick check that this worked: my weighted obesity rate came out to **42.6%**. The CDC's own published figure for adults in the same years is [42.4%](https://www.cdc.gov/nchs/products/databriefs/db360.htm) (theirs is adjusted for age, so a small difference is expected).
 
 ## Finding 1: People who sleep less weigh a little more
 
@@ -59,11 +59,11 @@ Health guidelines recommend at least 150 minutes of moderate activity a week. I 
 
 ![Violin plot of BMI by activity level, and bar chart of obesity rate by activity level](figures/q2_activity_bmi.png)
 
-The left chart shows the full range of BMIs in each group (wider means more people at that BMI). The right chart shows the obesity rate.
+The left chart shows the full range of BMIs among the people surveyed in each group (wider means more people at that BMI). The right chart shows the obesity rate, weighted to represent U.S. adults.
 
-- **47%** of inactive adults have obesity.
+- **47%** of inactive adults (zero active minutes a week) have obesity.
 - Doing a little activity, but less than the guideline, makes no visible difference (48%).
-- For adults who meet the guideline or go beyond it, the rate drops to about **40–42%**.
+- For adults who meet the guideline (42%) or do at least double it (40%), the rate is lower.
 
 Notice how much the shapes on the left overlap, though. There are very active people with high BMIs and inactive people with low ones. Activity shifts the odds. It doesn't decide anyone's weight.
 
@@ -75,28 +75,28 @@ Also, about **1 in 5 U.S. adults report no activity at all** in a typical week, 
 
 Each box is a group of adults. The right-hand chart shows what percent of them have blood sugar in the diabetes range.
 
-The numbers get bigger going down (heavier) and going across (older). In the top-left corner, healthy-weight adults under 40, it's **0.4%**. In the bottom-right, adults over 60 with obesity, it's **24.8%**, or about 1 in 4.
+The numbers get bigger going down (heavier) and going across (older). In the top-left corner, healthy-weight adults aged 20–39, it's **0.4%**. In the bottom-right, adults 60 and older with obesity, it's **24.8%**, or about 1 in 4.
 
-What surprised me most: **age matters more than weight.** A healthy-weight person over 60 is more likely to have diabetes-range blood sugar (10.0%) than a person under 40 with obesity (3.4%).
+What surprised me most: **age matters more than weight.** A healthy-weight person aged 60 or older is more likely to have diabetes-range blood sugar (10.0%) than a person aged 20–39 with obesity (3.4%).
 
 ## Finding 4: When everything is compared at once, sleep drops out
 
-There's a problem with the charts above. The groups differ in more than one way. In this data, very active adults are 9 years younger on average than inactive adults, and more of them are men. So is it the activity that's linked to lower weight, or just being younger?
+There's a problem with the charts above. The groups differ in more than one way. Very active adults are 9 years younger on average than inactive adults (45 vs. 54), and more of them are men. So is it the activity that's linked to lower weight, or just being younger?
 
 To separate these, I used a method called **logistic regression**. It looks at several factors at once and estimates the effect of each one *while holding the others steady*. In other words, it compares people who are the same age and sex and differ only in, say, how active they are.
 
 ![Forest plot of odds ratios for obesity and for diabetes-range blood sugar](figures/q4_odds_ratios.png)
 
-**How to read this:** each dot compares one group to a baseline group (someone who sleeps 7–8 hours, is inactive, is 20–39, male, and a healthy weight). A dot on the dashed line means no difference. Left means lower odds, right means higher odds. The line through each dot shows the uncertainty. **Red means the difference is clear. Gray means it could easily be no difference at all.**
+**How to read this:** each dot compares one group to a baseline group: someone who sleeps 7–8 hours, is inactive, is 20–39 and male (and, in the right-hand chart, a healthy weight). A dot on the dashed line means no difference. Left means lower odds, right means higher odds. The line through each dot shows the uncertainty. **Red means the difference is clear. Gray means it could easily be no difference at all.**
 
 **For obesity (left):**
 - Every sleep group is gray. Once age, sex and activity are accounted for, I can't say sleep is related to obesity in this data.
-- Being very active is the only red line: **23% lower odds** of obesity than inactive adults.
+- Being very active (300 or more active minutes a week) is the only red line: **23% lower odds** of obesity than inactive adults of the same age, sex and sleep.
 
 **For diabetes-range blood sugar (right):**
-- Age dominates. Adults over 60 have about **10 times** the odds of adults under 40.
+- Age dominates. Adults 60 and older have about **10 times** the odds of adults aged 20–39.
 - Obesity means about **3.7 times** the odds compared to a healthy weight.
-- Very active adults have **38% lower odds**, even compared to people in the same weight group. So activity seems to be connected to blood sugar in a way that goes beyond weight.
+- Very active adults have **38% lower odds** than inactive adults, even compared to people in the same weight group. So activity seems to be connected to blood sugar in a way that goes beyond weight.
 - Sleep, again, shows nothing.
 
 ## What this does and doesn't mean
@@ -131,4 +131,4 @@ Everything was done in Python with pandas, seaborn and statsmodels. Two techniqu
 ---
 
 **Data:** CDC National Center for Health Statistics, [NHANES 2017–2018](https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017).
-**Tools and credits:** Python (pandas, seaborn, statsmodels). I used Claude (AI) to help write and debug code, explain the new techniques, and edit my writing. Full list of resources is at the end of the notebook.
+**Tools and credits:** Python (pandas, seaborn, statsmodels). I chose the topic, data and questions. Claude (AI) wrote most of the code, ran the analysis and wrote the first draft of this page. The full list of resources and a detailed AI-use statement are at the end of the notebook.
